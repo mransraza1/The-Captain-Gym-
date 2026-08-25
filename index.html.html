@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071014">
+  <meta name="description" content="The Captain Gym — Powerlifting Academy & Fitness Center in Berachah, Palampur, Himachal Pradesh. Strength training, fitness and a serious training environment.">
+  <title>The Captain Gym | Powerlifting Academy & Fitness Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#070707;
+      --bg2:#101010;
+      --card:#151515;
+      --text:#fff;
+      --muted:#a6a6a6;
+      --line:rgba(255,255,255,.11);
+      --red:#00D4FF;
+      --orange:#635BFF;
+      --gold:#FFC857;
+      --max:1220px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,Arial,sans-serif;
+      overflow-x:hidden;
+      line-height:1.65;
+      background-image:radial-gradient(circle at 15% 5%, rgba(0,212,255,.055), transparent 30%), radial-gradient(circle at 90% 40%, rgba(99,91,255,.06), transparent 30%);
+    }
+    body:before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;z-index:100;
+      opacity:.03;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch' type='fractalNoise'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;object-fit:cover}
+    .container{width:min(var(--max),92%);margin:auto}
+    .display{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+    .eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#6BE7FF}
+    .muted{color:var(--muted)}
+    .section{padding:110px 0;position:relative}
+    .title{font-size:clamp(3.2rem,7vw,7.5rem)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:11px;
+      padding:15px 24px;
+      border:1px solid transparent;
+      font-weight:900;font-size:.78rem;
+      letter-spacing:.08em;text-transform:uppercase;
+      transition:.3s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(105deg,var(--red),var(--orange),var(--gold));
+      box-shadow:0 14px 36px rgba(0,212,255,.2);
+    }
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,212,255,.35)}
+    .btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03)}
+    .btn-ghost:hover{background:#fff;color:#111;transform:translateY(-3px)}
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;width:100%;z-index:50;
+      padding:18px 0;transition:.35s ease;
+    }
+    nav.scrolled{background:rgba(4,4,4,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:Oswald,sans-serif;font-size:1.35rem;letter-spacing:.04em}
+    .brand span{color:var(--red)}
+    .nav-links{display:flex;align-items:center;gap:28px}
+    .nav-links a:not(.btn){font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ddd;position:relative}
+    .nav-links a:not(.btn):after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--red);transition:.3s}
+    .nav-links a:not(.btn):hover:after{width:100%}
+    .menu{display:none;background:none;border:0;color:white;font-size:1.5rem}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.28) 100%),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=86") center/cover;
+    }
+    .hero:after{
+      content:"";position:absolute;right:-170px;bottom:-250px;width:620px;height:620px;
+      background:radial-gradient(circle,rgba(0,212,255,.3),transparent 68%);
+      filter:blur(5px)
+    }
+    .hero-content{position:relative;z-index:2;padding-top:80px;max-width:960px}
+    .hero h1{font-size:clamp(4.2rem,10.8vw,10.5rem);margin:20px 0 28px}
+    .outline{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.82)}
+    .hero-copy{max-width:650px;color:#d0d0d0;font-size:1.04rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .scroll{position:absolute;bottom:28px;left:4%;z-index:2;color:#999;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+    .scroll i{display:inline-block;width:36px;height:1px;background:var(--red);margin-right:10px;vertical-align:middle}
+    .hero-stamp{
+      position:absolute;right:5%;top:50%;transform:translateY(-50%);
+      width:180px;height:180px;border:1px solid rgba(255,255,255,.18);
+      border-radius:50%;display:grid;place-items:center;z-index:2;
+      background:rgba(0,0,0,.12);backdrop-filter:blur(7px);
+    }
+    .hero-stamp div{text-align:center;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+    .hero-stamp small{display:block;font-family:Inter,sans-serif;font-size:.55rem;color:#999;letter-spacing:.2em}
+
+    /* TICKER */
+    .ticker{overflow:hidden;border-block:1px solid var(--line);background:#0c0c0c}
+    .ticker-track{display:flex;white-space:nowrap;width:max-content;animation:move 24s linear infinite}
+    .ticker span{font-family:Oswald,sans-serif;font-size:1.15rem;letter-spacing:.08em;padding:18px 35px}
+    .ticker span:after{content:"✦";color:var(--red);padding-left:35px}
+    @keyframes move{to{transform:translateX(-50%)}}
+
+    /* INTRO */
+    .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:end}
+    .intro-copy p{max-width:660px;color:#aaa;margin-top:25px;font-size:1.02rem}
+    .mini-card{border:1px solid var(--line);padding:26px;background:linear-gradient(145deg,#111c22,#0c0f12)}
+    .mini-card strong{display:block;font-size:1rem}
+    .mini-card span{display:block;color:#777;margin-top:6px;font-size:.84rem}
+
+    /* TRAINING */
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+    .section-head p{max-width:410px;color:#929292}
+    .training-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .training{
+      min-height:270px;background:var(--bg);padding:35px;position:relative;overflow:hidden;transition:.35s;
+    }
+    .training:hover{background:#0f1519;transform:translateY(-4px)}
+    .training:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,var(--red),var(--orange));transform:scaleX(0);transform-origin:left;transition:.35s}
+    .training:hover:after{transform:scaleX(1)}
+    .num{color:#555;font-weight:900;font-size:.72rem}
+    .training h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:2.1rem;margin:45px 0 10px}
+    .training p{color:#999;font-size:.9rem}
+
+    /* IMAGE STORY */
+    .story{display:grid;grid-template-columns:1fr 1fr;min-height:680px}
+    .story-img{
+      background:
+        linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,.0)),
+        url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1500&q=86") center/cover;
+    }
+    .story-copy{background:#0f1519;padding:80px;display:flex;flex-direction:column;justify-content:center}
+    .story-copy h2{font-size:clamp(3.5rem,7vw,7rem);margin:18px 0 28px}
+    .check{display:flex;gap:13px;color:#ddd;margin:11px 0}
+    .check b{color:var(--red)}
+
+    /* WHY */
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+    .why{padding:32px;border-right:1px solid var(--line);min-height:230px}
+    .why:last-child{border-right:0}
+    .why .big{font-family:Oswald,sans-serif;font-size:3.8rem;color:#292929}
+    .why h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.7rem;margin:20px 0 7px}
+    .why p{color:#888;font-size:.86rem}
+
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-auto-rows:260px;gap:12px}
+    .gallery figure{margin:0;overflow:hidden;position:relative}
+    .gallery figure:first-child{grid-row:span 2}
+    .gallery img{height:100%;transition:.65s}
+    .gallery figure:hover img{transform:scale(1.065)}
+    .gallery figure:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
+
+    /* CTA */
+    .cta{
+      text-align:center;padding:150px 0;
+      background:
+        linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),
+        url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=2200&q=86") center/cover;
+    }
+    .cta h2{font-size:clamp(4rem,10vw,9rem);max-width:1050px;margin:16px auto 28px}
+    .cta p{max-width:600px;margin:auto;color:#ccc}
+    .cta .actions{justify-content:center}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px}
+    .contact-card{border:1px solid var(--line);background:linear-gradient(145deg,#111c22,#0c0f12);padding:42px}
+    .contact-line{padding:23px 0;border-bottom:1px solid var(--line)}
+    .contact-line:last-child{border-bottom:0}
+    .contact-line small{display:block;color:#666;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.17em;margin-bottom:6px}
+    .contact-line strong{font-size:1.02rem}
+    .contact-line p{color:#aaa}
+    .map{
+      min-height:460px;border:1px solid var(--line);position:relative;overflow:hidden;background:#0b0b0b;
+      background:
+        radial-gradient(circle at 55% 45%,rgba(0,212,255,.18),transparent 20%),
+        linear-gradient(135deg,#191919,#090909);
+    }
+    .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.78) contrast(1.03)}
+    .map:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.24));}
+    .map:before{
+      content:"";position:absolute;inset:0;opacity:.12;
+      background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);
+      background-size:58px 58px;
+    }
+    .pin{display:none;position:absolute;left:50%;top:48%;width:32px;height:32px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 12px rgba(0,212,255,.12),0 0 45px rgba(0,212,255,.55)}
+    .map-card{position:absolute;left:25px;right:25px;bottom:25px;padding:21px;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);z-index:3}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--line);padding:45px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    footer p{color:#666;font-size:.78rem}
+
+    /* FLOAT */
+    .float-map{
+      position:fixed;right:22px;bottom:22px;z-index:40;
+      width:58px;height:58px;border-radius:50%;
+      display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--orange));
+      box-shadow:0 12px 35px rgba(0,212,255,.3);font-weight:900;
+      animation:pulse 2.6s infinite;
+    }
+    @keyframes pulse{50%{box-shadow:0 14px 50px rgba(0,212,255,.52)}}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:950px){
+      .nav-links{display:none}
+      .menu{display:block}
+      .hero-stamp{display:none}
+      .intro,.story,.contact-grid{grid-template-columns:1fr}
+      .story-img{min-height:460px}
+      .story-copy{padding:60px 7%}
+      .training-grid{grid-template-columns:1fr 1fr}
+      .why-grid{grid-template-columns:1fr 1fr}
+      .why:nth-child(2){border-right:0}
+      .why:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+      .gallery figure:first-child{grid-row:span 1}
+    }
+    @media(max-width:600px){
+      .section{padding:78px 0}
+      .hero h1{font-size:4.3rem}
+      .hero-copy{font-size:.95rem}
+      .actions .btn{width:100%}
+      .training-grid,.why-grid{grid-template-columns:1fr}
+      .why{border-right:0;border-bottom:1px solid var(--line)}
+      .why:last-child{border-bottom:0}
+      .gallery{grid-template-columns:1fr;grid-auto-rows:280px}
+      .story-img{min-height:350px}
+      .story-copy{padding:50px 7%}
+      .contact-card{padding:26px}
+      .footer-inner{flex-direction:column;align-items:flex-start}
+      .cta{padding:95px 0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*:before,*:after{animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">THE <span>CAPTAIN</span> GYM</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#training">Training</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Find The Gym ↗</a>
+    </div>
+    <button class="menu" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow reveal">Powerlifting Academy & Fitness Center</div>
+    <h1 class="display reveal">Built For<br><span class="outline">Strength.</span><br><span style="color:var(--red)">Made To</span> Rise.</h1>
+    <p class="hero-copy reveal">A serious training destination in Berachah, Palampur — focused on strength, fitness and the mindset to keep getting better.</p>
+    <div class="actions reveal">
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Get Directions →</a>
+      <a class="btn btn-ghost" href="#training">Explore Training ↓</a>
+    </div>
+  </div>
+  <div class="hero-stamp">
+    <div><small>Train With</small>Purpose<br><span style="color:var(--red)">★</span><br><small>PALAMPUR · HP</small></div>
+  </div>
+  <div class="scroll"><i></i>Scroll to explore</div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>POWERLIFTING</span><span>STRENGTH</span><span>FITNESS</span><span>DISCIPLINE</span>
+    <span>POWERLIFTING</span><span>STRENGTH</span><span>FITNESS</span><span>DISCIPLINE</span>
+  </div>
+</div>
+
+<main>
+  <section class="section" id="about">
+    <div class="container intro">
+      <div class="intro-copy reveal">
+        <div class="eyebrow">The Captain Gym</div>
+        <h2 class="display title">Train Hard.<br>Stay <span style="color:var(--red)">Ready.</span></h2>
+        <p>The Captain Gym is presented as a powerlifting academy and fitness center in Berachah, Palampur. Public listings describe services/categories including strength training, personal training, cardio fitness, weight gain and weight loss training.</p>
+      </div>
+      <div class="mini-card reveal">
+        <div class="eyebrow">Google Maps Location</div>
+        <strong style="margin-top:12px">Near Sheela Mata Mandir</strong>
+        <span>Above LG Store, Berachah, Palampur, Himachal Pradesh 176061</span>
+        <a class="btn btn-primary" style="margin-top:20px;width:100%" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Open Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="training">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Training</div>
+          <h2 class="display title">Train With<br><span style="color:var(--red)">Purpose.</span></h2>
+        </div>
+        <p>Build a stronger routine around focused training, conditioning and progressive fitness work.</p>
+      </div>
+
+      <div class="training-grid">
+        <article class="training reveal"><div class="num">01</div><h3>Powerlifting</h3><p>Focused strength work built around disciplined lifting and progression.</p></article>
+        <article class="training reveal"><div class="num">02</div><h3>Strength Training</h3><p>Develop strength and confidence with structured resistance training.</p></article>
+        <article class="training reveal"><div class="num">03</div><h3>Personal Training</h3><p>One-to-one guidance can help turn goals into a consistent training routine.</p></article>
+        <article class="training reveal"><div class="num">04</div><h3>Cardio Fitness</h3><p>Conditioning work to support stamina and overall fitness.</p></article>
+        <article class="training reveal"><div class="num">05</div><h3>Weight Gain</h3><p>Training support for people working toward a stronger, fuller physique.</p></article>
+        <article class="training reveal"><div class="num">06</div><h3>Weight Loss</h3><p>Fitness-focused training designed around consistency and improved conditioning.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="story">
+        <div class="story-img reveal"></div>
+        <div class="story-copy reveal">
+          <div class="eyebrow">The Training Mindset</div>
+          <h2 class="display">Lift.<br>Move.<br><span style="color:var(--red)">Improve.</span></h2>
+          <p class="muted">Serious training is built on repetition, consistency and the willingness to keep showing up.</p>
+          <div style="margin:24px 0">
+            <div class="check"><b>✓</b> Strength-focused workouts</div>
+            <div class="check"><b>✓</b> Fitness & conditioning</div>
+            <div class="check"><b>✓</b> Personal training options</div>
+            <div class="check"><b>✓</b> Progressive mindset</div>
+          </div>
+          <a class="btn btn-primary" style="align-self:flex-start" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Visit The Captain Gym →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Why A Stronger Routine?</div>
+          <h2 class="display title">Built Around<br><span style="color:var(--red)">Progress.</span></h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why reveal"><div class="big">01</div><h3>Discipline</h3><p>Consistency turns individual workouts into a lasting routine.</p></div>
+        <div class="why reveal"><div class="big">02</div><h3>Strength</h3><p>Build physical strength while learning to train with purpose.</p></div>
+        <div class="why reveal"><div class="big">03</div><h3>Fitness</h3><p>Combine resistance and conditioning for broader fitness.</p></div>
+        <div class="why reveal"><div class="big">04</div><h3>Mindset</h3><p>Stay focused on the next session, the next rep and the next level.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">The Atmosphere</div>
+          <h2 class="display title">Strength<br><span style="color:var(--red)">Lives Here.</span></h2>
+        </div>
+        <p>Preview imagery is used for the demo. Replace these images with the gym's own licensed photos before commercial launch.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1300&q=85" alt="Modern strength gym"></figure>
+        <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85" alt="Strength workout"></figure>
+        <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=85" alt="Weight training"></figure>
+        <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=85" alt="Fitness training"></figure>
+        <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85" alt="Gym workout"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="eyebrow">Your Next Level</div>
+      <h2 class="display reveal">Show Up.<br><span style="color:var(--red)">Get Strong.</span></h2>
+      <p class="reveal">Find The Captain Gym in Berachah, Palampur and start building a stronger training routine.</p>
+      <div class="actions reveal">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Get Directions ↗</a>
+        <a class="btn btn-ghost" href="#contact">Contact & Location ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Contact & Location</div>
+          <h2 class="display title">Find<br><span style="color:var(--red)">The Captain.</span></h2>
+        </div>
+        <p>Use the official Google Maps listing to confirm the current contact details and navigate to the gym.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-line">
+            <small>Business</small>
+            <strong>The Captain Gym (Powerlifting Academy & Fitness Center)</strong>
+          </div>
+          <div class="contact-line">
+            <small>Address</small>
+            <p>Near Sheela Mata Mandir, Above LG Store,<br>Berachah, Palampur, Himachal Pradesh 176061, India</p>
+          </div>
+          <div class="contact-line">
+            <small>Hours Listed Publicly</small>
+            <p>5:00 AM – 11:00 PM (verify current hours with the business before publishing)</p>
+          </div>
+          <a class="btn btn-primary" style="width:100%;margin-top:15px" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Open Google Maps ↗</a>
+        </div>
+
+        <div class="map reveal">
+          <iframe
+            title="The Captain Gym location on Google Maps"
+            src="https://www.google.com/maps?q=The%20Captain%20Gym%2C%20near%20Sheela%20Mata%20Mandir%2C%20above%20LG%20store%2C%20Berachah%2C%20Palampur%2C%20Himachal%20Pradesh%20176061&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <div class="map-card">
+            <div class="eyebrow">Exact Listing</div>
+            <strong>The Captain Gym</strong>
+            <div class="muted">Near Sheela Mata Mandir · Above LG Store · Berachah · Palampur</div>
+            <a class="btn btn-primary" style="margin-top:13px" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8">Open Exact Google Maps Listing ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="float-map" target="_blank" rel="noopener" href="https://maps.app.goo.gl/b8oHVrekHEGRVeGW8" aria-label="Open Google Maps">↗</a>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="brand">THE <span>CAPTAIN</span> GYM</div>
+      <p style="margin-top:7px">Powerlifting Academy & Fitness Center · Palampur, HP</p>
+    </div>
+    <p>© 2026 The Captain Gym. Demo website concept.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function toggleMenu(){
+    const links = document.querySelector('.nav-links');
+    const open = links.dataset.open === '1';
+    if(!open){
+      links.dataset.open='1';
+      links.style.cssText='display:flex;position:absolute;top:72px;left:4%;right:4%;flex-direction:column;align-items:stretch;background:#0d0d0d;border:1px solid rgba(255,255,255,.1);padding:20px;gap:18px;';
+    }else{
+      links.dataset.open='0';
+      links.removeAttribute('style');
+    }
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if(window.innerWidth <= 950){
+        const links = document.querySelector('.nav-links');
+        links.dataset.open='0';
+        links.removeAttribute('style');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
